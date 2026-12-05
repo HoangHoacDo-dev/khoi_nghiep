@@ -2230,6 +2230,462 @@
   line-height: 1.6;
 }
 
+.planSectionHeading {
+  align-items: center;
+}
+
+.planStatus {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid #e1dfff;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.planStatusIcon,
+.planFeatureIcon,
+.planFeatureIconPlus,
+.planDialogIcon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.planStatusIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--mist);
+  color: var(--indigo);
+}
+
+.planStatusCopy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.planStatusCopy strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.planStatusCopy small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+.planCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.planCardPlus {
+  border-color: #c9c4ff;
+  box-shadow: 0 12px 30px rgb(67 56 245 / 9%);
+}
+
+.planNameRow {
+  display: flex;
+  min-height: 50px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.planEyebrow {
+  margin: 0 0 6px;
+  color: #7776a0;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.planNameRow h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.35px;
+}
+
+.currentPlanBadge,
+.planFeaturedTag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.35px;
+}
+
+.currentPlanBadge {
+  background: #f0efff;
+  color: #5147c6;
+}
+
+.planFeaturedTag {
+  align-self: flex-start;
+  margin: -4px 0 15px;
+  background: var(--mist);
+  color: #4b41d7;
+}
+
+.planDescription {
+  min-height: 36px;
+  margin: 10px 0 13px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.planPriceRow {
+  display: flex;
+  min-height: 44px;
+  align-items: baseline;
+  gap: 7px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0eff6;
+}
+
+.planPriceRow strong {
+  color: var(--ink);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+}
+
+.planCardPlus .planPriceRow strong {
+  color: var(--indigo);
+}
+
+.planPriceRow span {
+  color: #77788d;
+  font-size: 10px;
+}
+
+.planPriceDisclaimer {
+  margin: 8px 0 0;
+  color: #8a6a18;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.planFeatureIntro {
+  margin: 14px 0 10px;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.planFeatureList {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 20px;
+  padding: 0;
+  color: #4f5066;
+  font-size: 10px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.planFeatureList li {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.planFeatureIcon,
+.planFeatureIconPlus {
+  width: 19px;
+  height: 19px;
+  margin-top: -2px;
+  border-radius: 6px;
+}
+
+.planFeatureIcon {
+  background: #f0efff;
+  color: var(--indigo);
+}
+
+.planFeatureIconPlus {
+  background: #fff7df;
+  color: #9a6a00;
+}
+
+.planAction {
+  display: inline-flex;
+  width: 100%;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.planActionCurrent {
+  border-color: #e8e7f2;
+  background: #f8f8fb;
+  color: #77788d;
+  cursor: default;
+}
+
+.planActionPlus {
+  background: var(--indigo);
+  color: #fff;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.planActionPlus:hover {
+  background: #352bd7;
+}
+
+.planActionPlus:active {
+  transform: translateY(1px);
+}
+
+.planActionPlus:focus-visible,
+.planDialogClose:focus-visible,
+.planTableScroll:focus-visible {
+  outline: 3px solid #a8a2ff;
+  outline-offset: 3px;
+}
+
+.planCompare,
+.planTerms {
+  margin-top: 21px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.planSectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.planSectionTitle h2 {
+  margin: 5px 0 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.planTableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid #eeedf5;
+  border-radius: 9px;
+  scrollbar-width: thin;
+}
+
+.planTable {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.planTable th,
+.planTable td {
+  padding: 11px 13px;
+  border-bottom: 1px solid #f0eff6;
+  font-size: 10px;
+}
+
+.planTable thead th {
+  background: #f8f7ff;
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.planTable thead th:first-child {
+  width: 52%;
+}
+
+.planTable tbody th {
+  color: #4f5066;
+  font-weight: 550;
+}
+
+.planTable tbody tr:last-child th,
+.planTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.planIncluded,
+.planPreviewStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #4e48a8;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.planPreviewStatus {
+  color: #7a5a08;
+}
+
+.planNotIncluded {
+  color: #858598;
+  font-size: 9px;
+}
+
+.planTermsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.planTermsGrid article {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #eeedf5;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.planTermsGrid article > svg {
+  color: var(--indigo);
+}
+
+.planTermsGrid h3 {
+  margin: 9px 0 5px;
+  color: var(--ink);
+  font-size: 10px;
+}
+
+.planTermsGrid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.planDisclaimer {
+  margin: 13px 0 0;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: #fff9e8;
+  color: #705718;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.planDialog {
+  width: min(460px, calc(100% - 28px));
+  max-width: 460px;
+  padding: 24px;
+  border: 1px solid #e6e3ff;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 22px 70px rgb(20 18 58 / 25%);
+}
+
+.planDialog::backdrop {
+  background: rgb(20 18 58 / 54%);
+  backdrop-filter: blur(2px);
+}
+
+.planDialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.planDialogIcon {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: var(--mist);
+  color: var(--indigo);
+}
+
+.planDialogClose {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #f6f5fb;
+  color: #55556c;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.planDialog > h2 {
+  margin: 6px 0 8px;
+  color: var(--ink);
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+
+.planDialogCopy {
+  margin: 0;
+  color: #68697e;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.planDialogNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 15px 0 18px;
+  padding: 12px;
+  border: 1px solid #e5e3ff;
+  border-radius: 9px;
+  background: #f7f6ff;
+  color: #56518e;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.planDialogNotice svg {
+  flex: 0 0 auto;
+  color: var(--indigo);
+}
+
 @media (max-width: 1120px) {
   .shell {
     grid-template-columns: 226px minmax(0, 1fr);
@@ -2309,6 +2765,14 @@
 
   .careerLayout {
     grid-template-columns: minmax(0, 1.25fr) minmax(230px, 0.75fr);
+  }
+
+  .planGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planTermsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2874,6 +3338,50 @@
 
   .journeyNode small {
     max-width: 62px;
+  }
+}
+
+@media (max-width: 680px) {
+  .planSectionHeading {
+    flex-direction: column;
+  }
+
+  .planSectionHeading > .outlineAction {
+    width: 100%;
+  }
+
+  .planStatus {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .planStatus .demoLabel {
+    margin-left: 45px;
+  }
+
+  .planCard {
+    padding: 17px;
+  }
+
+  .planCompare,
+  .planTerms {
+    padding: 14px;
+  }
+
+  .planSectionTitle {
+    align-items: flex-start;
+  }
+
+  .planSectionTitle h2 {
+    font-size: 14px;
+  }
+
+  .planTermsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planDialog {
+    padding: 19px;
   }
 }
 

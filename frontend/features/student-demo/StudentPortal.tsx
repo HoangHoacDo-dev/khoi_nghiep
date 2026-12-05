@@ -6,6 +6,7 @@ import {
   studentDemo,
   type SectionId,
 } from "./student-demo-data";
+import ServicePlansView from "./ServicePlansView";
 import {
   CareerView,
   EvidenceView,
@@ -24,6 +25,7 @@ const navigation: { id: SectionId; label: string; icon: IconName }[] = [
   { id: "evidence", label: "Kho minh chứng", icon: "evidence" },
   { id: "skills", label: "Kỹ năng", icon: "skills" },
   { id: "career", label: "CV & Portfolio", icon: "career" },
+  { id: "plans", label: "Gói dịch vụ", icon: "spark" },
   { id: "settings", label: "Cài đặt", icon: "settings" },
 ];
 
@@ -34,6 +36,7 @@ const titles: Record<SectionId, string> = {
   evidence: "Kho minh chứng",
   skills: "Kỹ năng",
   career: "CV & Portfolio",
+  plans: "Gói dịch vụ",
   settings: "Cài đặt",
 };
 
@@ -135,6 +138,7 @@ export default function StudentPortal() {
           {activeSection === "evidence" && <EvidenceView />}
           {activeSection === "skills" && <SkillsView />}
           {activeSection === "career" && <CareerView />}
+          {activeSection === "plans" && <ServicePlansView />}
           {activeSection === "settings" && <SettingsView />}
 
           <footer className={styles.footer}>

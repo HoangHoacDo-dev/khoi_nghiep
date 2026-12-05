@@ -5,6 +5,7 @@ export type SectionId =
   | "evidence"
   | "skills"
   | "career"
+  | "plans"
   | "settings";
 
 export type Activity = {
@@ -268,3 +269,56 @@ export const studentDemo = {
 } as const;
 
 export type DemoEvidence = (typeof studentDemo.evidence)[number];
+
+export const studentDemoPlans = {
+  currentPlanId: "basic",
+  priceDisclaimer:
+    "Mức giá giả định trong đề án, chưa phải giá bán đã kiểm chứng.",
+  plans: {
+    basic: {
+      name: "CareerID Basic",
+      price: "Miễn phí",
+      billing: "Không mất phí",
+      description: "Các công cụ cốt lõi để tích lũy hồ sơ nghề nghiệp.",
+    },
+    plus: {
+      name: "CareerID Plus",
+      price: "99.000đ",
+      billing: "/ năm",
+      description: "Thêm không gian và công cụ chuẩn bị hồ sơ ứng tuyển.",
+    },
+  },
+  features: [
+    { id: "profile", label: "Hồ sơ cá nhân", tier: "basic" },
+    { id: "timeline", label: "Dòng thời gian 4 năm", tier: "basic" },
+    {
+      id: "activities",
+      label: "Ghi nhận hoạt động, dự án, thành tích",
+      tier: "basic",
+    },
+    { id: "skills", label: "Quản lý kỹ năng cơ bản", tier: "basic" },
+    { id: "evidence", label: "Lưu minh chứng cơ bản", tier: "basic" },
+    { id: "export", label: "Xuất dữ liệu cơ bản", tier: "basic" },
+    {
+      id: "storage",
+      label: "Mở rộng dung lượng lưu trữ",
+      tier: "plus",
+    },
+    {
+      id: "cv-versions",
+      label: "Quản lý nhiều phiên bản CV",
+      tier: "plus",
+    },
+    {
+      id: "semester-review",
+      label: "Tự rà soát hồ sơ theo học kỳ",
+      tier: "plus",
+    },
+    { id: "portfolio", label: "Portfolio nâng cao", tier: "plus" },
+    {
+      id: "controlled-qr",
+      label: "QR chia sẻ hồ sơ có kiểm soát",
+      tier: "plus",
+    },
+  ],
+} as const;

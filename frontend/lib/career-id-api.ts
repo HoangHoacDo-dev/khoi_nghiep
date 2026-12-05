@@ -85,7 +85,7 @@ async function fetchApi(input: RequestInfo | URL, init?: RequestInit): Promise<R
     return await fetch(input, init);
   } catch (error) {
     if (error instanceof TypeError) {
-      throw new Error("Không thể kết nối API CareerID. Hãy kiểm tra backend tại http://localhost:5080.");
+      throw new Error("Không thể kết nối API CareerID. Hãy kiểm tra kết nối máy chủ.");
     }
     throw error;
   }
