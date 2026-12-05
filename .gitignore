@@ -1,0 +1,28 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+**/.env.local
+**/.env.*.local
+**/secrets.json
+
+# .NET build and test output
+**/bin/
+**/obj/
+**/TestResults/
+*.user
+*.suo
+
+# Node.js / Next.js
+**/node_modules/
+**/.next/
+**/out/
+**/coverage/
+**/dist/
+*.tsbuildinfo
+
+# IDE and operating system files
+.vs/
+.idea/
+.DS_Store
+Thumbs.db

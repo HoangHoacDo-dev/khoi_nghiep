@@ -1,0 +1,13 @@
+digraph ERD { rankdir=LR; graph [bgcolor="white", nodesep=0.28, ranksep=0.48, pad=0.12, splines=ortho]; node [shape=record, style="filled", fontname="Arial", fontsize=8, color="#4338F5", fillcolor="#F6F5FF", fontcolor="#14123A", margin="0.07,0.04"]; edge [color="#7773C9", penwidth=1.1, arrowsize=0.6];
+User [label="{APP_USER|Id PK\lEmail\lStatus\l}", fillcolor="#FFF4CF", color="#FFC93C"];
+Profile [label="{STUDENT_PROFILE|Id PK\lUserId FK, unique\lUniversity / Faculty / Major\lCohort / CurrentYear\l}"];
+Entry [label="{TIMELINE_ENTRY|Id PK\lUserId FK\lType / Title / Description\lDates / Year / Semester\lRole / Contribution / Outcome\lVerification / Visibility\l}", fillcolor="#E6E5FF"];
+Revision [label="{TIMELINE_ENTRY_REVISION|Id PK\lTimelineEntryId FK\lRevisionNumber\lSnapshotJson / ChangedAt\l}", fillcolor="#FFF4CF", color="#FFC93C"];
+Evidence [label="{EVIDENCE_ASSET|Id PK\lOwnerUserId FK\lStorageKey / MIME / Size\lPermission / Verification\l}", fillcolor="#FFF4CF", color="#FFC93C"];
+EntryEvidence [label="{ENTRY_EVIDENCE|EntryId FK\lEvidenceId FK\lCaption / SortOrder\l}"];
+Skill [label="{SKILL|Id PK\lName / NormalizedName\lCategory\l}"];
+EntrySkill [label="{ENTRY_SKILL|EntryId FK\lSkillId FK\lProficiencyLabel\l}"];
+Share [label="{SHARE_LINK|Id PK\lOwnerUserId FK\lTokenHash / ScopeJson\lExpiresAt / RevokedAt\l}", fillcolor="#E6E5FF"];
+Audit [label="{AUDIT_EVENT|Id PK\lActorUserId FK\lAction / EntityType / EntityId\lOccurredAt / CorrelationId\l}"];
+User -> Profile; User -> Entry; User -> Evidence; User -> Share; User -> Audit; Entry -> Revision; Entry -> EntryEvidence; Evidence -> EntryEvidence; Entry -> EntrySkill; Skill -> EntrySkill;
+}

@@ -1,0 +1,14 @@
+flowchart LR
+  U[Student / Admin / Mentor / Guest] --> W[Next.js Web]
+  W -->|HTTPS /api/v1| API[ASP.NET Core Web API]
+  API --> AUTH[Identity + Authorization]
+  API --> APP[Application Use Cases]
+  APP --> DOMAIN[Domain Rules]
+  APP --> INFRA[Infrastructure]
+  INFRA --> DB[(SQL Server)]
+  INFRA --> FS[(Private File Storage)]
+  APP --> AUDIT[(Audit Events)]
+  API --> PUB[Public Portfolio Endpoint]
+  PUB --> AUTHZ[Share Scope / Expiry / Revoke Check]
+  AUTHZ --> DB
+  AUTHZ --> FS

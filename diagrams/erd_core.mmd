@@ -1,0 +1,77 @@
+erDiagram
+  APP_USER ||--|| STUDENT_PROFILE : owns
+  APP_USER ||--o{ TIMELINE_ENTRY : creates
+  APP_USER ||--o{ EVIDENCE_ASSET : owns
+  APP_USER ||--o{ SHARE_LINK : creates
+  APP_USER ||--o{ AUDIT_EVENT : acts
+  TIMELINE_ENTRY ||--o{ TIMELINE_ENTRY_REVISION : revisions
+  TIMELINE_ENTRY ||--o{ TIMELINE_ENTRY_EVIDENCE : attaches
+  EVIDENCE_ASSET ||--o{ TIMELINE_ENTRY_EVIDENCE : referenced_by
+  TIMELINE_ENTRY ||--o{ TIMELINE_ENTRY_SKILL : tagged
+  SKILL ||--o{ TIMELINE_ENTRY_SKILL : classifies
+  APP_USER {
+    uniqueidentifier Id PK
+    string Email
+    string Status
+  }
+  STUDENT_PROFILE {
+    uniqueidentifier Id PK
+    uniqueidentifier UserId FK
+    string UniversityName
+    string MajorName
+    int Cohort
+    int CurrentAcademicYear
+  }
+  TIMELINE_ENTRY {
+    uniqueidentifier Id PK
+    uniqueidentifier UserId FK
+    string EntryType
+    string Title
+    date StartDate
+    int AcademicYear
+    int Semester
+    string VerificationStatus
+    string Visibility
+  }
+  EVIDENCE_ASSET {
+    uniqueidentifier Id PK
+    uniqueidentifier OwnerUserId FK
+    string StorageKey
+    string ContentType
+    long FileSizeBytes
+    string PermissionStatus
+  }
+  TIMELINE_ENTRY_REVISION {
+    uniqueidentifier Id PK
+    uniqueidentifier TimelineEntryId FK
+    int RevisionNumber
+    string SnapshotJson
+    datetime ChangedAtUtc
+  }
+  TIMELINE_ENTRY_EVIDENCE {
+    uniqueidentifier TimelineEntryId FK
+    uniqueidentifier EvidenceAssetId FK
+  }
+  SKILL {
+    uniqueidentifier Id PK
+    string Name
+    string NormalizedName
+  }
+  TIMELINE_ENTRY_SKILL {
+    uniqueidentifier TimelineEntryId FK
+    uniqueidentifier SkillId FK
+  }
+  SHARE_LINK {
+    uniqueidentifier Id PK
+    uniqueidentifier OwnerUserId FK
+    string TokenHash
+    datetime ExpiresAtUtc
+    datetime RevokedAtUtc
+  }
+  AUDIT_EVENT {
+    uniqueidentifier Id PK
+    uniqueidentifier ActorUserId FK
+    string Action
+    string EntityType
+    datetime OccurredAtUtc
+  }

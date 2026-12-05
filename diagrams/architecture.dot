@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; graph [bgcolor="white", nodesep=0.35, ranksep=0.55, pad=0.2]; node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, color="#4338F5", fillcolor="#EFEFFF", fontcolor="#14123A", margin="0.16,0.10"]; edge [color="#7B78D6", penwidth=1.4, arrowsize=0.7];
+user [label="Người dùng\nStudent / Admin / Mentor", fillcolor="#FFF4CF", color="#FFC93C"];
+web [label="Next.js Web\nApp Router + TypeScript"];
+api [label="ASP.NET Core API\n/api/v1", fillcolor="#4338F5", fontcolor="white"];
+app [label="Application + Domain\nUse cases / business rules"];
+auth [label="Identity + Authorization"];
+db [label="SQL Server 2022", shape=cylinder, fillcolor="#E6E5FF"];
+fs [label="Private File Storage", shape=folder, fillcolor="#FFF4CF", color="#FFC93C"];
+audit [label="Audit Events", shape=note];
+share [label="Portfolio Share Check\nScope / Expiry / Revoke", fillcolor="#FFF4CF", color="#FFC93C"];
+user -> web -> api; api -> auth; api -> app; app -> db; app -> fs; app -> audit; api -> share -> db; share -> fs;
+}
